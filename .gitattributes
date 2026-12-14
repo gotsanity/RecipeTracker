@@ -1,0 +1,2 @@
+# deploy.ps1 and refresh.py compare files by hash, so keep line endings the same everywhere.
+* text=auto eol=lf

@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: RecipeTracker
+## Notes: Lists vendor, quest and drop recipes this character hasn't learned, and pins where to get them on the map.
+## Version: 2.4.1
+## IconTexture: Interface\Icons\INV_Scroll_04
+## SavedVariablesPerCharacter: RecipeTrackerCharDB
+
+Data.lua
+Core.lua
+Pins.xml
+Pins.lua
+Zone.lua
+UI.lua
+ZoneUI.lua
+Minimap.lua
