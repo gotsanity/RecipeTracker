@@ -1,6 +1,6 @@
 {
   "about": "Trade-camp vendor data an agent read from Wowhead Forever NPC pages in a browser (listview 'sells' and g_mapperData). cost: Wowhead price (gold prices are reputation-discounted; build_data.py uses ItemSparse.BuyPrice for those). rep: reaction (5 Friendly, 6 Honored) from 'Requires <Standing> with this faction.', where the faction is the vendor's camp (repFaction). spawns: [uiMapID, x%, y%]. Regenerate with build_data.py --import-wowhead.",
-  "collected": "2026-12-01",
+  "collected": "2026-12-24",
   "camps": {"2586": "Azeroth Commerce Authority", "2587": "Durotar Supply and Logistics"},
   "vendors": {
     "248196": {
@@ -123,8 +123,8 @@
       "url": "https://www.wowhead.com/forever/npc=248198/azabek",
       "spawns": [[1413, 49.6, 29.4]],
       "items": {
-        "21099": {"cost": {"copper": 473}},
-        "21219": {"cost": {"copper": 4736}},
+        "21099": {"cost": {"copper": 506}},
+        "21219": {"cost": {"copper": 5062}},
         "249885": {"cost": {"amount": 30, "currency": 3402}},
         "249886": {"cost": {"amount": 30, "currency": 3402}},
         "249887": {"cost": {"amount": 30, "currency": 3402}},
@@ -318,7 +318,7 @@
       "faction": "H",
       "repFaction": 2587,
       "url": "https://www.wowhead.com/forever/npc=248202/jimbek",
-      "spawns": [[1413, 49.6, 29.4], [1413, 49.6, 29.6]],
+      "spawns": [[1413, 49.6, 29.4]],
       "items": {
         "253890": {"cost": {"amount": 30, "currency": 3402}},
         "253892": {"cost": {"amount": 30, "currency": 3402}},
@@ -509,8 +509,8 @@
       "url": "https://www.wowhead.com/forever/npc=256731/kalsey-sanden",
       "spawns": [[1433, 10.8, 72.4], [1433, 10.8, 72.6]],
       "items": {
-        "21099": {"cost": {"copper": 473}},
-        "21219": {"cost": {"copper": 4736}},
+        "21099": {"cost": {"copper": 562}},
+        "21219": {"cost": {"copper": 5625}},
         "249885": {"cost": {"amount": 30, "currency": 3402}},
         "249886": {"cost": {"amount": 30, "currency": 3402}},
         "249887": {"cost": {"amount": 30, "currency": 3402}},

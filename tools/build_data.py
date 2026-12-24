@@ -131,10 +131,12 @@ ARMOR_CLASSES = {
 WEAPON_CLASSES = {
     0: class_mask("WARRIOR", "PALADIN", "HUNTER", "SHAMAN"),                    # one-handed axes
     1: class_mask("WARRIOR", "PALADIN", "HUNTER", "SHAMAN"),                    # two-handed axes
+    3: class_mask("WARRIOR", "HUNTER", "ROGUE"),                                # guns
     4: class_mask("WARRIOR", "PALADIN", "ROGUE", "PRIEST", "SHAMAN", "DRUID"),  # one-handed maces
     5: class_mask("WARRIOR", "PALADIN", "SHAMAN", "DRUID"),                     # two-handed maces
     7: class_mask("WARRIOR", "PALADIN", "HUNTER", "ROGUE", "MAGE", "WARLOCK"),  # one-handed swords
     8: class_mask("WARRIOR", "PALADIN", "HUNTER"),                              # two-handed swords
+    19: class_mask("PRIEST", "MAGE", "WARLOCK"),                                # wands
 }
 # The Tier 1 sets the raid vendors teach are for one class each. Most of the items aren't in the
 # client's ItemSparse, so the class comes from the set's name in the recipe name.
