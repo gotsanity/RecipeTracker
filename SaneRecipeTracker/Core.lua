@@ -1,4 +1,4 @@
--- RecipeTracker core: saved variables, events, learned-recipe scanning,
+-- Sane Recipe Tracker core: saved variables, events, learned-recipe scanning,
 -- data helpers shared by Pins.lua and UI.lua, and slash commands.
 --
 -- APIs below were checked against the Forever UI source (Gethe/wow-ui-source,
@@ -6,7 +6,7 @@
 
 local addonName, ns = ...
 
-local PREFIX = "|cff33ff99RecipeTracker|r: "
+local PREFIX = "|cff33ff99Sane Recipe Tracker|r: "
 
 function ns.Print(msg)
 	print(PREFIX .. tostring(msg))
@@ -27,7 +27,7 @@ local function ValidateData()
 	local D = ns.Data
 	if type(D) ~= "table" then
 		ns.Print("|cffff4040Data.lua is missing or failed to load, so there is no recipe data. "
-			.. "Reinstall the whole RecipeTracker folder; it must contain Data.lua.|r")
+			.. "Reinstall the whole SaneRecipeTracker folder; it must contain Data.lua.|r")
 		return false
 	end
 	for _, key in ipairs({ "meta", "professions", "factions", "raids", "npcs", "quests", "recipes" }) do
@@ -957,6 +957,8 @@ end
 -- Saved variables and events
 -------------------------------------------------------------------------------
 
+-- The variable keeps the name from when the addon was called RecipeTracker, so copying
+-- SavedVariables\RecipeTracker.lua to SaneRecipeTracker.lua carries a character's data over.
 local function InitDB()
 	if type(RecipeTrackerCharDB) ~= "table" then
 		RecipeTrackerCharDB = {}

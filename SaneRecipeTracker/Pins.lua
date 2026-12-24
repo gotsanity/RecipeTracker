@@ -1,4 +1,4 @@
--- RecipeTracker pins: choose a source spot (vendor, dropping monster or zone-drop
+-- Sane Recipe Tracker pins: choose a source spot (vendor, dropping monster or zone-drop
 -- point), set the Blizzard user waypoint and super-track it, draw a labelled
 -- world-map pin, and optionally add a TomTom waypoint.
 
@@ -7,7 +7,7 @@ local addonName, ns = ...
 local Pins = {}
 ns.Pins = Pins
 
-local PIN_TEMPLATE = "RecipeTrackerMapPinTemplate" -- Pins.xml
+local PIN_TEMPLATE = "SaneRecipeTrackerMapPinTemplate" -- Pins.xml
 local MAP_TYPE_WORLD = Enum and Enum.UIMapType and Enum.UIMapType.World or 1
 local MAP_TYPE_COSMIC = Enum and Enum.UIMapType and Enum.UIMapType.Cosmic or 0
 
@@ -17,7 +17,7 @@ Pins.current = nil
 
 local provider
 local tomtomUID
-local DOT_TEMPLATE = "RecipeTrackerMapDotTemplate" -- Pins.xml
+local DOT_TEMPLATE = "SaneRecipeTrackerMapDotTemplate" -- Pins.xml
 local cycle = { itemID = nil, placeKey = nil, list = nil, index = 0 }
 
 -------------------------------------------------------------------------------

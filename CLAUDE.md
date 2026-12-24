@@ -14,7 +14,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 
 ## Deploying to the game
 
-After changing anything in `RecipeTracker/`, deploy it so the user can test in game:
+After changing anything in `SaneRecipeTracker/`, deploy it so the user can test in game:
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/deploy.ps1
@@ -24,4 +24,4 @@ It overwrites the installed addon with the repo copy and verifies it. Add `-DryR
 
 ## Refreshing the recipe data
 
-`RecipeTracker/Data.lua` is generated; never edit it by hand. To update it, run `py -I -B tools/refresh.py` for a preview, show the user what would change (including "Check by hand"), and run it with `--apply --deploy` only after they agree. `--restore` undoes it. Details in `tools/README.md`.
+`SaneRecipeTracker/Data.lua` is generated; never edit it by hand. To update it, run `py -I -B tools/refresh.py` for a preview, show the user what would change (including "Check by hand"), and run it with `--apply --deploy` only after they agree. `--restore` undoes it. Details in `tools/README.md`.

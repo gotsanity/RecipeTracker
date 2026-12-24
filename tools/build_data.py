@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build RecipeTracker/Data.lua from client data, QuestieDB and trade-camp data from Wowhead.
+"""Build SaneRecipeTracker/Data.lua from client data, QuestieDB and trade-camp data from Wowhead.
 
 Usage (from anywhere; standard library only):
 
@@ -41,7 +41,7 @@ import urllib.error
 import urllib.request
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_OUT = os.path.join(REPO, "RecipeTracker", "Data.lua")
+DEFAULT_OUT = os.path.join(REPO, "SaneRecipeTracker", "Data.lua")
 DEFAULT_OVERRIDES = os.path.join(REPO, "tools", "camp_overrides.json")
 
 USER_AGENT = "RecipeTracker-data-builder/1.0 (python-urllib)"
@@ -131,10 +131,12 @@ ARMOR_CLASSES = {
 WEAPON_CLASSES = {
     0: class_mask("WARRIOR", "PALADIN", "HUNTER", "SHAMAN"),                    # one-handed axes
     1: class_mask("WARRIOR", "PALADIN", "HUNTER", "SHAMAN"),                    # two-handed axes
+    3: class_mask("WARRIOR", "HUNTER", "ROGUE"),                                # guns
     4: class_mask("WARRIOR", "PALADIN", "ROGUE", "PRIEST", "SHAMAN", "DRUID"),  # one-handed maces
     5: class_mask("WARRIOR", "PALADIN", "SHAMAN", "DRUID"),                     # two-handed maces
     7: class_mask("WARRIOR", "PALADIN", "HUNTER", "ROGUE", "MAGE", "WARLOCK"),  # one-handed swords
     8: class_mask("WARRIOR", "PALADIN", "HUNTER"),                              # two-handed swords
+    19: class_mask("PRIEST", "MAGE", "WARLOCK"),                                # wands
 }
 # The Tier 1 sets the raid vendors teach are for one class each. Most of the items aren't in the
 # client's ItemSparse, so the class comes from the set's name in the recipe name.
@@ -1024,7 +1026,12 @@ def build(args):
             spawn_source = "camp_overrides"
         entry = None
         name = ov.get("name") or rec["name"]  # camp overrides are the fresher Forever source
-        if spawns and name:
+        if spawns and not name:
+            # Some new NPCs exist in QuestieDB only as trace spawns, with no name yet.
+            # Keep them under a stand-in name so their drops aren't lost. The addon
+            # adds the instance to the label itself.
+            name = "Unidentified mob"
+        if spawns:
             entry = {
                 "name": name,
                 "title": ov.get("title") or rec["title"],
@@ -1648,7 +1655,7 @@ def main(argv=None):
     ap.add_argument("--questiedb-ref", default="master",
                     help="QuestieDB commit SHA or branch (default: master, resolved to a SHA)")
     ap.add_argument("--overrides", default=DEFAULT_OVERRIDES, help="camp overrides JSON (default: tools/camp_overrides.json)")
-    ap.add_argument("--out", default=DEFAULT_OUT, help="output Lua file (default: RecipeTracker/Data.lua)")
+    ap.add_argument("--out", default=DEFAULT_OUT, help="output Lua file (default: SaneRecipeTracker/Data.lua)")
     ap.add_argument("--date", help="value for meta.generated (default: today)")
     ap.add_argument("--refresh", action="store_true", help="download cached files again")
     ap.add_argument("--stats", help="optional path for a JSON build report")

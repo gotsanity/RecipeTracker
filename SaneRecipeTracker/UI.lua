@@ -1,4 +1,4 @@
--- RecipeTracker window: a movable frame with source filters and a collapsible
+-- Sane Recipe Tracker window: a movable frame with source filters and a collapsible
 -- ScrollBox tree of professions and their missing recipes.
 
 local addonName, ns = ...
@@ -7,7 +7,7 @@ local UI = {}
 ns.UI = UI
 
 -- UISpecialFrames looks frames up by global name, so closing with Escape needs one.
-local FRAME_NAME = "RecipeTrackerFrame"
+local FRAME_NAME = "SaneRecipeTrackerFrame"
 local ROW_HEIGHT = 18
 local INDENT = 12
 local COST_FONT_HEIGHT = 12
@@ -680,7 +680,7 @@ local function CreateWindow()
 		SavePosition()
 	end)
 	if frame.TitleText then
-		frame.TitleText:SetText("RecipeTracker")
+		frame.TitleText:SetText("Sane Recipe Tracker")
 	end
 	ApplyPosition()
 	table.insert(UISpecialFrames, FRAME_NAME)
@@ -755,7 +755,7 @@ function UI.Refresh()
 	local message
 
 	if not ns.dataOK then
-		message = "No recipe data loaded: Data.lua is missing or failed to load.\nReinstall the RecipeTracker folder."
+		message = "No recipe data loaded: Data.lua is missing or failed to load.\nReinstall the SaneRecipeTracker folder."
 	else
 		local profs = ns.GetPlayerProfessions()
 		if #profs == 0 then

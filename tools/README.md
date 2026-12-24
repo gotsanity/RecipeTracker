@@ -1,4 +1,4 @@
-# Regenerating RecipeTracker/Data.lua
+# Regenerating SaneRecipeTracker/Data.lua
 
 ## Refresh to the newest data
 
@@ -18,7 +18,7 @@ The preview lists recipes, NPCs and quests added, removed and changed, and never
 
 Downloads, the preview and the last 5 backups are in `%LOCALAPPDATA%\RecipeTrackerData`.
 
-`build_data.py` writes `RecipeTracker/Data.lua`. The format is the data contract in `docs/addon-design.md`. Don't edit `Data.lua` by hand. Change the script or `camp_overrides.json` and run it again.
+`build_data.py` writes `SaneRecipeTracker/Data.lua`. The format is the data contract in `docs/addon-design.md`. Don't edit `Data.lua` by hand. Change the script or `camp_overrides.json` and run it again.
 
 ## Run the build directly
 
@@ -63,6 +63,8 @@ The script checks its own output before writing it. It re-parses the Lua and sto
 **Spawns.** A spawn is kept if QuestieDB's `areaIdToUiMapId` maps its area to a zone or orphan map that exists in the build's `UiMap` table. Coordinates go from percent to 0..1, rounded to 3 places.
 
 **Instance NPCs.** An NPC whose spawns all lie in a dungeon gets `instance` and that dungeon's entrance points as `spawns`. "In a dungeon" means the area is a `dungeons.lua` entry, one of its listed alternative areas, or a subarea whose parent chain reaches one. An NPC with no spawns at all is placed by its `zoneID` the same way, which is how Ziri "The Wrench" Littlesprocket lands at Gnomeregan. If an NPC also has outdoor spawns, those win.
+
+**Nameless NPCs.** Some new NPCs are in QuestieDB only as trace spawns, with no name yet. Most are mobs in The Barrow Deeps and Hyjal Summit. An NPC with a location but no name is kept as "Unidentified mob", so its drops still count; the addon shows the instance next to it. Once QuestieDB gets the name, the next refresh picks it up.
 
 Only the unconditional base table of `dungeons.lua` is used; its `Expansions.Current >= ...` blocks are for other game flavors. QuestieDB converted the entrances on Forever's changed maps (Stockade, Deeprun Tram, Stratholme, Naxxramas). It marks three entries "not Era-converted" (Stratholme - The Gauntlet, Bizmo's Brawlpub, Darkmoon Faire Island). The script doesn't trust those and falls back to an entry of the same name, so the Gauntlet uses Stratholme's converted entrances. Blackrock Mountain instances get both entrances, Searing Gorge and Burning Steppes, on the zone maps.
 
@@ -112,18 +114,18 @@ Wowhead blocks plain HTTP requests, so the scripts can't do this step. An agent 
 
 The importer stops on a cost or condition it can't map to the contract. That would be a price in items, two currencies, or condition text it doesn't recognize. If the camp file is missing, the build still runs. Recipes sold only at the camps then get `cost = nil`, no `sideRep` and no `camp` marker.
 
-## Known gaps (data as of 2026-12-01)
+## Known gaps (data as of 2026-12-24)
 
-- 8 recipes are left out because none of their vendors or droppers has a location. Most of their droppers are new Forever NPCs (ravasaurs, Azurepetal and Emerald mobs) that QuestieDB has no spawns for yet. Overall, 96 of the 3,697 vendors and droppers the recipes reference have no location.
-- 104 recipes are dungeon drops with named entrance points. Most are Forever's new dungeon-set patterns spread over 4 to 8 instances. A recipe whose droppers are mostly, but not all, inside dungeons still follows the zone rule, so a few of those end up as `worldDrop`.
+- 4 recipes are left out because none of their vendors or droppers has a location: Pattern: Cloak of Fire (14486), Pattern: Chromatic Cloak (18517), Pattern: Shifting Cloak (18519) and Blueprint: Field Guide (273098). Overall, 76 of the 3,738 vendors and droppers the recipes reference have no location.
+- 106 recipes are dungeon drops with named entrance points. Most are Forever's new dungeon-set patterns spread over 4 to 8 instances. A recipe whose droppers are mostly, but not all, inside dungeons still follows the zone rule, so a few of those end up as `worldDrop`.
 - 76 vendor recipes have `cost = nil` because `BuyPrice` is 0 and their vendor isn't a camp vendor. Most come from Aisarra Nightmeadow (264797, Mount Hyjal), who probably charges a currency. Wowhead would know, but this script only reads the camp pages there.
-- Recipe items with no `TriggerType` 6 effect are skipped (8 in build 71139). Those are the Expert First Aid, Cooking and Fishing books and a few deprecated patterns. They teach ranks, not recipes.
+- Recipe items with no `TriggerType` 6 effect are skipped (8 in build 71619). Those are the Expert First Aid, Cooking and Fishing books and a few deprecated patterns. They teach ranks, not recipes.
 - Containers aren't sources: QuestieDB's `objectDrops` (chests) and `itemDrops` (bags, lockboxes). The exceptions are the holiday parcels in `HOLIDAY_PARCELS`, whose recipes count as rewards of the parcel's quests. That leaves 26 recipes found only in containers.
 - One quest reward is left out because nobody gives the quest: 8869 Sweet Serenity, a duplicate of 5305.
 
 # Deploying the addon
 
-`deploy.ps1` makes the installed `RecipeTracker` folder match the one in this repo: it copies new and changed files, deletes files the repo no longer has, and checks the result by hash. It touches nothing else in the WoW install. Saved settings are kept, because they live in `WTF`.
+`deploy.ps1` makes the installed `SaneRecipeTracker` folder match the one in this repo: it copies new and changed files, deletes files the repo no longer has, and checks the result by hash. It touches nothing else in the WoW install. Saved settings are kept, because they live in `WTF`.
 
 ```sh
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/deploy.ps1 -DryRun   # preview
