@@ -1,4 +1,4 @@
--- RecipeTracker zone lookup: where the player is (a zone map or a dungeon), and which
+-- Sane Recipe Tracker zone lookup: where the player is (a zone map or a dungeon), and which
 -- missing recipes have a source there. ZoneUI.lua draws the result.
 
 local addonName, ns = ...

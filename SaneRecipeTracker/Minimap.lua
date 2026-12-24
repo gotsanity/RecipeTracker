@@ -1,4 +1,4 @@
--- RecipeTracker minimap button (no libraries) and addon compartment entry.
+-- Sane Recipe Tracker minimap button (no libraries) and addon compartment entry.
 --
 -- Forever's minimap is round (Camelot Blizzard_Minimap/Minimap.lua masks it with
 -- "ui-hud-minimap-frame-generic-mask"). Blizzard's UI never defines GetMinimapShape;
@@ -20,7 +20,9 @@ local function GetAngle()
 end
 
 local function UpdatePosition()
-	if not button then
+	-- A button collector (EllesmereUI, MinimapButtonButton) reparents the button
+	-- and places it itself; don't pull it back to the minimap edge then.
+	if not button or button:GetParent() ~= Minimap then
 		return
 	end
 	local angle = math.rad(GetAngle())
@@ -57,7 +59,7 @@ end
 
 local function ShowTooltip(owner)
 	GameTooltip:SetOwner(owner, "ANCHOR_LEFT")
-	GameTooltip:SetText("RecipeTracker", 1, 1, 1)
+	GameTooltip:SetText("Sane Recipe Tracker", 1, 1, 1)
 	GameTooltip:AddLine("Left-click: open or close the window", 0.8, 0.8, 0.8)
 	GameTooltip:AddLine("Right-click: open or close the zone window", 0.8, 0.8, 0.8)
 	GameTooltip:AddLine("Drag: move this button", 0.8, 0.8, 0.8)
@@ -68,7 +70,8 @@ local function CreateButton()
 	if button or not Minimap then
 		return
 	end
-	button = CreateFrame("Button", nil, Minimap)
+	-- Named, because collectors such as EllesmereUI ignore unnamed minimap children.
+	button = CreateFrame("Button", "SaneRecipeTrackerMinimapButton", Minimap)
 	button:SetSize(31, 31)
 	button:SetFrameStrata("MEDIUM")
 	button:SetFixedFrameStrata(true)
@@ -116,6 +119,9 @@ local function CreateButton()
 		end
 	end)
 	button:SetScript("OnDragStart", function(self)
+		if self:GetParent() ~= Minimap then
+			return
+		end
 		self:LockHighlight()
 		self.isDragging = true
 		GameTooltip:Hide()
@@ -147,7 +153,7 @@ local function RegisterCompartment()
 		return
 	end
 	AddonCompartmentFrame:RegisterAddon({
-		text = "RecipeTracker",
+		text = "Sane Recipe Tracker",
 		icon = ICON,
 		notCheckable = true,
 		func = function()

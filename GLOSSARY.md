@@ -1,4 +1,4 @@
-# RecipeTracker
+# Sane Recipe Tracker
 
 Finds the profession recipes a character hasn't learned and where to get them.
 

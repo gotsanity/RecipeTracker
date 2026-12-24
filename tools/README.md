@@ -1,4 +1,4 @@
-# Regenerating RecipeTracker/Data.lua
+# Regenerating SaneRecipeTracker/Data.lua
 
 ## Refresh to the newest data
 
@@ -18,7 +18,7 @@ The preview lists recipes, NPCs and quests added, removed and changed, and never
 
 Downloads, the preview and the last 5 backups are in `%LOCALAPPDATA%\RecipeTrackerData`.
 
-`build_data.py` writes `RecipeTracker/Data.lua`. The format is the data contract in `docs/addon-design.md`. Don't edit `Data.lua` by hand. Change the script or `camp_overrides.json` and run it again.
+`build_data.py` writes `SaneRecipeTracker/Data.lua`. The format is the data contract in `docs/addon-design.md`. Don't edit `Data.lua` by hand. Change the script or `camp_overrides.json` and run it again.
 
 ## Run the build directly
 
@@ -64,7 +64,7 @@ The script checks its own output before writing it. It re-parses the Lua and sto
 
 **Instance NPCs.** An NPC whose spawns all lie in a dungeon gets `instance` and that dungeon's entrance points as `spawns`. "In a dungeon" means the area is a `dungeons.lua` entry, one of its listed alternative areas, or a subarea whose parent chain reaches one. An NPC with no spawns at all is placed by its `zoneID` the same way, which is how Ziri "The Wrench" Littlesprocket lands at Gnomeregan. If an NPC also has outdoor spawns, those win.
 
-**Nameless NPCs.** Some new NPCs are in QuestieDB only as trace spawns, with no name yet. Most are mobs in The Barrow Deeps and Hyjal Summit. An NPC with a location but no name is kept as "Unidentified mob (*instance name*)", or "Unidentified mob" outside an instance, so its drops still count. Once QuestieDB gets the name, the next refresh picks it up.
+**Nameless NPCs.** Some new NPCs are in QuestieDB only as trace spawns, with no name yet. Most are mobs in The Barrow Deeps and Hyjal Summit. An NPC with a location but no name is kept as "Unidentified mob", so its drops still count; the addon shows the instance next to it. Once QuestieDB gets the name, the next refresh picks it up.
 
 Only the unconditional base table of `dungeons.lua` is used; its `Expansions.Current >= ...` blocks are for other game flavors. QuestieDB converted the entrances on Forever's changed maps (Stockade, Deeprun Tram, Stratholme, Naxxramas). It marks three entries "not Era-converted" (Stratholme - The Gauntlet, Bizmo's Brawlpub, Darkmoon Faire Island). The script doesn't trust those and falls back to an entry of the same name, so the Gauntlet uses Stratholme's converted entrances. Blackrock Mountain instances get both entrances, Searing Gorge and Burning Steppes, on the zone maps.
 
@@ -125,7 +125,7 @@ The importer stops on a cost or condition it can't map to the contract. That wou
 
 # Deploying the addon
 
-`deploy.ps1` makes the installed `RecipeTracker` folder match the one in this repo: it copies new and changed files, deletes files the repo no longer has, and checks the result by hash. It touches nothing else in the WoW install. Saved settings are kept, because they live in `WTF`.
+`deploy.ps1` makes the installed `SaneRecipeTracker` folder match the one in this repo: it copies new and changed files, deletes files the repo no longer has, and checks the result by hash. It touches nothing else in the WoW install. Saved settings are kept, because they live in `WTF`.
 
 ```sh
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/deploy.ps1 -DryRun   # preview

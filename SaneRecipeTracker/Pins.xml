@@ -7,7 +7,7 @@
 	No mouse: the Blizzard user-waypoint pin sits at the same spot and keeps its own
 	tooltip and click behaviour.
 	-->
-	<Frame name="RecipeTrackerMapPinTemplate" mixin="MapCanvasPinMixin" virtual="true">
+	<Frame name="SaneRecipeTrackerMapPinTemplate" mixin="MapCanvasPinMixin" virtual="true">
 		<Size x="24" y="24"/>
 		<Layers>
 			<Layer level="ARTWORK">
@@ -28,7 +28,7 @@
 		</Layers>
 	</Frame>
 	<!-- One dot per other spawn of the pinned NPC. Pins.lua draws it (SetupDot). -->
-	<Frame name="RecipeTrackerMapDotTemplate" mixin="MapCanvasPinMixin" virtual="true">
+	<Frame name="SaneRecipeTrackerMapDotTemplate" mixin="MapCanvasPinMixin" virtual="true">
 		<Size x="10" y="10"/>
 	</Frame>
 </Ui>

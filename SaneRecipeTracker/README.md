@@ -1,4 +1,4 @@
-# RecipeTracker
+# Sane Recipe Tracker
 
 A WoW: Forever addon. It opens a window that lists the recipes your character hasn't learned yet and can get from a vendor, a quest or a monster, grouped by profession and sorted by required skill. Click a recipe and it pins the nearest place to get it on your map.
 
@@ -7,17 +7,17 @@ It targets the Forever client (1.60.1, interface 16001). It won't load on Classi
 ## Install
 
 1. Close the game, or plan to `/reload` after copying.
-2. Copy the whole `RecipeTracker` folder into `World of Warcraft\_forever_\Interface\AddOns\`. You should end up with `...\AddOns\RecipeTracker\RecipeTracker.toc`. Don't nest it one level deeper.
+2. Copy the whole `SaneRecipeTracker` folder into `World of Warcraft\_forever_\Interface\AddOns\`. You should end up with `...\AddOns\SaneRecipeTracker\SaneRecipeTracker.toc`. Don't nest it one level deeper.
 3. Check that the folder contains `Data.lua`. The addon has no recipe list without it and says so in chat at login.
-4. At character select, open AddOns and make sure RecipeTracker is ticked.
+4. At character select, open AddOns and make sure Sane Recipe Tracker is ticked.
 
 When you update from an older version, replace every file in the folder. Your saved settings stay.
 
-Saved data is per character, in `WTF\Account\<account>\<realm>\<character>\SavedVariables\RecipeTracker.lua`.
+Saved data is per character, in `WTF\Account\<account>\<realm>\<character>\SavedVariables\SaneRecipeTracker.lua`.
 
 ## Use
 
-Type `/rtrack` or `/recipetracker` to open or close the window. You can also click the scroll button on the minimap edge, or pick RecipeTracker from the addon list button on the minimap. Escape closes the window. Drag the title bar to move it. The window remembers where you left it on each character.
+Type `/rtrack` or `/recipetracker` to open or close the window. You can also click the scroll button on the minimap edge, or pick Sane Recipe Tracker from the addon list button on the minimap. Escape closes the window. Drag the title bar to move it. The window remembers where you left it on each character.
 
 Open each of your profession windows once. The addon reads which recipes you know while that window is open. Until you do, the profession's header says "open the profession window once to scan". The list still works before a scan, because it also asks the game whether you know each recipe's spell, but the scan is the backup if that check misses something.
 
@@ -111,11 +111,11 @@ Window
 
 Minimap button and addon list
 
-- [ ] A round button with a scroll icon sits on the minimap edge. Hovering it shows "RecipeTracker" with click and drag hints.
+- [ ] A round button with a scroll icon sits on the minimap edge. Hovering it shows "Sane Recipe Tracker" with click and drag hints.
 - [ ] Left-click it. The window opens. Click again and it closes.
 - [ ] Drag it around the minimap. It follows the edge. `/reload`. It's where you left it.
 - [ ] `/rtrack minimap` hides it and says how to bring it back. `/rtrack minimap` again shows it. `/reload` in between keeps the setting.
-- [ ] The addon list button on the minimap (the small one with a number) includes RecipeTracker with the scroll icon. Clicking it toggles the window.
+- [ ] The addon list button on the minimap (the small one with a number) includes Sane Recipe Tracker with the scroll icon. Clicking it toggles the window.
 
 Scanning
 
@@ -155,7 +155,7 @@ Tooltip
 
 Pinning
 
-- [ ] Click a vendor recipe. Chat says `RecipeTracker: pinned <Vendor> - <Zone> (x, y)`.
+- [ ] Click a vendor recipe. Chat says `Sane Recipe Tracker: pinned <Vendor> - <Zone> (x, y)`.
 - [ ] The on-screen waypoint arrow appears and points at the vendor.
 - [ ] The world map shows the vendor's name above the waypoint on the vendor's zone map.
 - [ ] The label also shows on the continent map.
@@ -167,7 +167,7 @@ Pinning
 - [ ] Click Recipe: Savory Deviate Delight. The label says `Zone drop` and sits in The Barrens.
 - [ ] Pattern: Prowler's Leather Gauntlets (Leatherworking 250) shows `Dungeon drop`. Its tooltip lists Blackrock Depths, Maraudon, The Temple of Atal'Hakkar, Uldaman and Zul'Farrak once each. Clicking pins `Dungeon drop (<Instance>)` at the nearest entrance, and shift-click steps through the others.
 - [ ] Click a recipe from a dungeon NPC. The label says `<Name> (<Instance>)` and sits on the instance entrance.
-- [ ] Click a world-drop recipe. Chat says `RecipeTracker: <Recipe> is a world drop; no specific location.` and the old pin stays.
+- [ ] Click a world-drop recipe. Chat says `Sane Recipe Tracker: <Recipe> is a world drop; no specific location.` and the old pin stays.
 - [ ] Click a different recipe. The old label is gone and the new one shows.
 - [ ] `/rtrack clear` removes the label and the waypoint.
 - [ ] `/reload` with a pin set. The map label is still there.
@@ -227,3 +227,9 @@ Zone window
 - About 76 recipes, most of them from Aisarra Nightmeadow in Mount Hyjal, show `?` for price because neither the game data nor the camp data has a price for them.
 - The minimap button assumes Forever's round minimap. If another addon makes the minimap square, the button only follows the square edge when that addon reports the shape through `GetMinimapShape`.
 - The vendor and drop data is a snapshot. Blizzard hotfixes Forever often, so a vendor can move or stop selling something.
+
+## Credits and license
+
+Recipe data is generated from World of Warcraft: Forever client data (via wago.tools), QuestieDB (https://github.com/Questie/QuestieDB, used under the GPLv3 terms its maintainers offer), and trade-camp vendor prices from Wowhead Forever. Sane Recipe Tracker is not affiliated with Questie, Wowhead or Blizzard Entertainment.
+
+Sane Recipe Tracker is free software under the GNU General Public License, version 3. See `LICENSE` in the source repository.

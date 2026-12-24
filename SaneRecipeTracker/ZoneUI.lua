@@ -1,4 +1,4 @@
--- RecipeTracker zone window: a small window listing the missing recipes with a source
+-- Sane Recipe Tracker zone window: a small window listing the missing recipes with a source
 -- where the player is now. It follows the player from zone to zone and can be locked
 -- in place. Zone.lua does the lookup; the row behaviour is shared with UI.lua.
 
@@ -7,7 +7,7 @@ local addonName, ns = ...
 local ZoneUI = {}
 ns.ZoneUI = ZoneUI
 
-local FRAME_NAME = "RecipeTrackerZoneFrame"
+local FRAME_NAME = "SaneRecipeTrackerZoneFrame"
 local DEFAULT_WIDTH, DEFAULT_HEIGHT = 350, 340
 local MIN_WIDTH, MIN_HEIGHT = 340, 200 -- the filter bar needs the width
 local MAX_WIDTH, MAX_HEIGHT = 700, 900
@@ -365,13 +365,13 @@ function ZoneUI.Refresh()
 	local samePlace = place and currentPlace and place.key == currentPlace.key
 	currentPlace = place
 	if frame.TitleText then
-		frame.TitleText:SetText(place and place.name or "RecipeTracker")
+		frame.TitleText:SetText(place and place.name or "Sane Recipe Tracker")
 	end
 
 	local dataProvider = CreateTreeDataProvider()
 	local message
 	if not ns.dataOK then
-		message = "No recipe data loaded. Reinstall the RecipeTracker folder."
+		message = "No recipe data loaded. Reinstall the SaneRecipeTracker folder."
 	elseif not place then
 		message = "Waiting for the game to report your zone."
 	else

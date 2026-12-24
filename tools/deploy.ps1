@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-Overwrites the installed RecipeTracker addon with the copy in this repo, so it can be tested in game.
+Overwrites the installed Sane Recipe Tracker addon with the copy in this repo, so it can be tested in game.
 
 .DESCRIPTION
-Makes <AddOnsDir>\RecipeTracker match the repo's RecipeTracker folder: copies new and changed files,
+Makes <AddOnsDir>\SaneRecipeTracker match the repo's SaneRecipeTracker folder: copies new and changed files,
 deletes files the repo no longer has, then checks every file by hash. It touches nothing outside that
 one folder. Saved settings live in WTF and are not affected. No admin rights needed.
 
@@ -21,7 +21,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$name = 'RecipeTracker'
+$name = 'SaneRecipeTracker'
 $source = Join-Path (Split-Path -Parent $PSScriptRoot) $name
 $target = Join-Path $AddOnsDir $name
 $toc = Join-Path $source "$name.toc"
@@ -82,6 +82,12 @@ $removed = @($old.Keys | Where-Object { -not $new.ContainsKey($_) } | Sort-Objec
 
 Write-Output "From:    $source (version $(Get-Version $toc))"
 Write-Output "To:      $target (version $(Get-Version (Join-Path $target "$name.toc")))"
+# The addon was called RecipeTracker before. Both folders would load together, so say so,
+# but leave the old one alone: this script only writes to its own folder.
+$oldFolder = Join-Path $AddOnsDir 'RecipeTracker'
+if (Test-Path -LiteralPath (Join-Path $oldFolder 'RecipeTracker.toc')) {
+    Write-Output "WARNING: the old $oldFolder is still installed. Delete it with the game closed, or both addons load."
+}
 foreach ($file in $added) { Write-Output "  add     $file" }
 foreach ($file in $changed) { Write-Output "  update  $file" }
 foreach ($file in $removed) { Write-Output "  delete  $file" }

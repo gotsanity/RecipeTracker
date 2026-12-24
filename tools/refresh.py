@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh RecipeTracker/Data.lua from the newest game build and QuestieDB, with a review step.
+"""Refresh SaneRecipeTracker/Data.lua from the newest game build and QuestieDB, with a review step.
 
     py -I -B tools/refresh.py --check            is there anything newer? (quick, downloads almost nothing)
     py -I -B tools/refresh.py                    build a preview and show what would change
