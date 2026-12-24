@@ -1026,7 +1026,11 @@ def build(args):
             spawn_source = "camp_overrides"
         entry = None
         name = ov.get("name") or rec["name"]  # camp overrides are the fresher Forever source
-        if spawns and name:
+        if spawns and not name:
+            # Some new NPCs exist in QuestieDB only as trace spawns, with no name yet.
+            # Keep them under a stand-in name so their drops aren't lost.
+            name = f"Unidentified mob ({instance})" if instance else "Unidentified mob"
+        if spawns:
             entry = {
                 "name": name,
                 "title": ov.get("title") or rec["title"],
