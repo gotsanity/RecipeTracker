@@ -1,9 +1,11 @@
 ## Interface: 16001
 ## Title: Sane Recipe Tracker
 ## Notes: Lists vendor, quest and drop recipes this character hasn't learned, and pins where to get them on the map.
-## Version: 2.4.1
+## Version: 2.5.0
 ## IconTexture: Interface\Icons\INV_Scroll_04
 ## X-License: GPL-3.0
+## Category: Professions
+## X-Curse-Project-ID: 1901866
 ## SavedVariablesPerCharacter: RecipeTrackerCharDB
 
 Data.lua

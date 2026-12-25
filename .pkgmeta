@@ -1,0 +1,23 @@
+package-as: SaneRecipeTracker
+
+# The addon lives in SaneRecipeTracker/ in the repo; lift it to the package root.
+move-folders:
+  SaneRecipeTracker/SaneRecipeTracker: SaneRecipeTracker
+
+ignore:
+  - art
+  - docs
+  - tools
+  - CLAUDE.md
+  - DESCRIPTION.md
+  - GLOSSARY.md
+  - main-window.png
+  - zone-window.png
+
+# Generated data: copy as is, no keyword substitution.
+plain-copy:
+  - SaneRecipeTracker/Data.lua
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

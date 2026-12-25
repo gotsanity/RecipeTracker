@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Issues and specs live as GitHub issues in `gotsanity/RecipeTracker`, through the `gh` CLI. The repo is public, so keep personal details out of them. See `docs/agents/issue-tracker.md`.
+Issues and specs live as GitHub issues in `gotsanity/SaneRecipeTracker`, through the `gh` CLI. The repo is public, so keep personal details out of them. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

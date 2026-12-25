@@ -1,0 +1,56 @@
+name: Package and release
+
+# Push an annotated tag like v2.5.0 to build the zip and upload it to CurseForge.
+# Run it by hand ("Run workflow") to build the zip without uploading anything.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}   # optional: no secret, no Wago upload
+      WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}   # optional: no secret, no WoWInterface upload
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}       # creates the GitHub release
+
+    steps:
+      - name: Clone project
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check tag matches TOC version
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          toc_version=$(sed -n 's/^## Version:[[:space:]]*//p' SaneRecipeTracker/SaneRecipeTracker.toc | tr -d '\r')
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$toc_version" != "$tag" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match ## Version: $toc_version" >&2
+            exit 1
+          fi
+
+      - name: Package and release
+        if: github.event_name == 'push'
+        uses: BigWigsMods/packager@v2
+
+      - name: Package only (no upload)
+        if: github.event_name == 'workflow_dispatch'
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d
+
+      - name: Keep the test zip
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-package
+          path: .release/*.zip
